@@ -1,0 +1,19 @@
+extends Area2D
+
+@export var speed: float = 200
+
+var direction := Vector2.RIGHT
+
+func _ready() -> void:
+	body_entered.connect(_on_body_entered)
+	get_tree().create_timer(3.0, false).timeout.connect(queue_free)
+	
+func _physics_process(delta: float) -> void:
+	position += direction * speed * delta
+
+func _on_body_entered(body: Node2D) -> void:
+	if is_queued_for_deletion(): 
+		return
+	if body.is_in_group("enemies"):
+		body.die()
+		queue_free()
