@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://gd1k5axhwodm"]
 
+[ext_resource type="Script" uid="uid://cl048axqysdxk" path="res://Scripts/root.gd" id="1_4g5cr"]
 [ext_resource type="Script" uid="uid://dfietl3skpcun" path="res://Scripts/character.gd" id="1_8pvmw"]
 [ext_resource type="Texture2D" uid="uid://bal51e65vm0u8" path="res://icon.svg" id="2_vnucn"]
 [ext_resource type="PackedScene" uid="uid://dnmu38ojwxay6" path="res://Scenes/bullet.tscn" id="3_c3mwy"]
@@ -9,6 +10,8 @@
 size = Vector2(16, 16)
 
 [node name="root" type="Node2D" unique_id=413735322]
+script = ExtResource("1_4g5cr")
+enemy_scene = ExtResource("3_vnucn")
 
 [node name="Character" type="CharacterBody2D" parent="." unique_id=1135089661 groups=["player"]]
 collision_mask = 9
@@ -23,98 +26,17 @@ texture = ExtResource("2_vnucn")
 shape = SubResource("RectangleShape2D_c3mwy")
 
 [node name="Camera2D" type="Camera2D" parent="Character" unique_id=221251489]
+process_callback = 0
 position_smoothing_enabled = true
 
 [node name="ShootTimer" type="Timer" parent="Character" unique_id=2004950522]
 
 [node name="Enemies" type="Node2D" parent="." unique_id=978301393]
 
-[node name="Enemy" parent="Enemies" unique_id=180303757 instance=ExtResource("3_vnucn")]
-position = Vector2(177, -56)
+[node name="Timers" type="Node" parent="." unique_id=449745953]
 
-[node name="Enemy5" parent="Enemies" unique_id=459556170 instance=ExtResource("3_vnucn")]
-position = Vector2(177, 40)
+[node name="EnemySpawnTimer" type="Timer" parent="Timers" unique_id=2138673593]
+wait_time = 0.75
+autostart = true
 
-[node name="Enemy6" parent="Enemies" unique_id=8674563 instance=ExtResource("3_vnucn")]
-position = Vector2(249, 16)
-
-[node name="Enemy7" parent="Enemies" unique_id=1004755545 instance=ExtResource("3_vnucn")]
-position = Vector2(196, -13)
-
-[node name="Enemy8" parent="Enemies" unique_id=1728056351 instance=ExtResource("3_vnucn")]
-position = Vector2(213, -18)
-
-[node name="Enemy9" parent="Enemies" unique_id=1840609904 instance=ExtResource("3_vnucn")]
-position = Vector2(190, 25)
-
-[node name="Enemy10" parent="Enemies" unique_id=1070298783 instance=ExtResource("3_vnucn")]
-position = Vector2(182, 9)
-
-[node name="Enemy11" parent="Enemies" unique_id=1144140351 instance=ExtResource("3_vnucn")]
-position = Vector2(169, -20)
-
-[node name="Enemy12" parent="Enemies" unique_id=169326085 instance=ExtResource("3_vnucn")]
-position = Vector2(64, 62)
-
-[node name="Enemy13" parent="Enemies" unique_id=339805436 instance=ExtResource("3_vnucn")]
-position = Vector2(36, 22)
-
-[node name="Enemy14" parent="Enemies" unique_id=24369200 instance=ExtResource("3_vnucn")]
-position = Vector2(76, -28)
-
-[node name="Enemy15" parent="Enemies" unique_id=524032524 instance=ExtResource("3_vnucn")]
-position = Vector2(65, -5)
-
-[node name="Enemy16" parent="Enemies" unique_id=1861518542 instance=ExtResource("3_vnucn")]
-position = Vector2(104, 51)
-
-[node name="Enemy17" parent="Enemies" unique_id=576386492 instance=ExtResource("3_vnucn")]
-position = Vector2(72, 44)
-
-[node name="Enemy18" parent="Enemies" unique_id=1963127250 instance=ExtResource("3_vnucn")]
-position = Vector2(81, 17)
-
-[node name="Enemy19" parent="Enemies" unique_id=2078023346 instance=ExtResource("3_vnucn")]
-position = Vector2(136, 30)
-
-[node name="Enemy20" parent="Enemies" unique_id=333234122 instance=ExtResource("3_vnucn")]
-position = Vector2(146, 36)
-
-[node name="Enemy21" parent="Enemies" unique_id=1320441505 instance=ExtResource("3_vnucn")]
-position = Vector2(120, 38)
-
-[node name="Enemy22" parent="Enemies" unique_id=1861286272 instance=ExtResource("3_vnucn")]
-position = Vector2(125, 50)
-
-[node name="Enemy23" parent="Enemies" unique_id=702043032 instance=ExtResource("3_vnucn")]
-position = Vector2(95, 34)
-
-[node name="Enemy24" parent="Enemies" unique_id=1713419833 instance=ExtResource("3_vnucn")]
-position = Vector2(95, -26)
-
-[node name="Enemy25" parent="Enemies" unique_id=1241466769 instance=ExtResource("3_vnucn")]
-position = Vector2(109, -5)
-
-[node name="Enemy26" parent="Enemies" unique_id=376841149 instance=ExtResource("3_vnucn")]
-position = Vector2(135, -19)
-
-[node name="Enemy27" parent="Enemies" unique_id=514918640 instance=ExtResource("3_vnucn")]
-position = Vector2(112, -32)
-
-[node name="Enemy28" parent="Enemies" unique_id=1253168848 instance=ExtResource("3_vnucn")]
-position = Vector2(144, 55)
-
-[node name="Enemy29" parent="Enemies" unique_id=812683212 instance=ExtResource("3_vnucn")]
-position = Vector2(131, -45)
-
-[node name="Enemy30" parent="Enemies" unique_id=1062654247 instance=ExtResource("3_vnucn")]
-position = Vector2(81, 67)
-
-[node name="Enemy2" parent="Enemies" unique_id=240562474 instance=ExtResource("3_vnucn")]
-position = Vector2(103, 16)
-
-[node name="Enemy3" parent="Enemies" unique_id=238860616 instance=ExtResource("3_vnucn")]
-position = Vector2(123, 9)
-
-[node name="Enemy4" parent="Enemies" unique_id=1133588430 instance=ExtResource("3_vnucn")]
-position = Vector2(87, -3)
+[connection signal="timeout" from="Timers/EnemySpawnTimer" to="." method="_on_enemy_spawn_timer_timeout"]
