@@ -39,4 +39,20 @@ position_smoothing_enabled = true
 wait_time = 0.75
 autostart = true
 
+[node name="UI" type="CanvasLayer" parent="." unique_id=1445776761]
+
+[node name="UpgradeBar" type="ProgressBar" parent="UI" unique_id=301463309]
+offset_left = 11.0
+offset_top = 159.0
+offset_right = 350.0
+offset_bottom = 169.0
+show_percentage = false
+
+[node name="ScoreLabel" type="Label" parent="UI" unique_id=460774365]
+offset_left = 8.0
+offset_top = 2.0
+offset_right = 78.0
+offset_bottom = 25.0
+text = "Score: 12"
+
 [connection signal="timeout" from="Timers/EnemySpawnTimer" to="." method="_on_enemy_spawn_timer_timeout"]

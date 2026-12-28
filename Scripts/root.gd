@@ -21,6 +21,7 @@ func _on_enemy_spawn_timer_timeout() -> void:
 	if player == null or enemy_scene == null:
 		return
 	var enemy = enemy_scene.instantiate()
-	add_child(enemy)
 	var offset := Vector2.from_angle(randf() * TAU) * spawn_distance
+	add_child(enemy)
 	enemy.global_position = player.global_position + offset
+	enemy.reset_physics_interpolation()
