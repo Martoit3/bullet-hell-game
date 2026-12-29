@@ -3,6 +3,8 @@ extends CharacterBody2D
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var gem_bar: ProgressBar = $"../UI/UpgradeBar"
 @onready var score_label: Label = $"../UI/ScoreLabel"
+@onready var level_label: Label = $"../UI/Level"
+@onready var base_scale: Vector2 = $Sprite2D.scale
 
 @export var max_speed: float = 75
 @export var acceleration: float = 1200
@@ -10,10 +12,14 @@ extends CharacterBody2D
 @export var bullet_scene: PackedScene
 @export var shoot_range: float = 150
 
+
 var last_facing: Vector2 = Vector2.RIGHT
 var gems := 0
 var score := 0
 var upgrade_cost: float = 10
+var upgrade_amount: int = 0
+var pitch := 0.0
+var level := 1
 
 
 
@@ -34,6 +40,13 @@ func _physics_process(delta):
 		velocity = velocity.move_toward(direction * max_speed, acceleration * delta)
 	else:
 		velocity = velocity .move_toward(Vector2.ZERO, friction * delta)
+	sprite.rotation = lerp_angle(sprite.rotation, velocity.x / max_speed * .25, 10 * delta)
+	pitch = lerpf(pitch, clampf(-velocity.y / max_speed, -0.5, 0.5), 10.0 * delta)
+	sprite.material.set_shader_parameter("pitch", pitch)
+	sprite.scale = base_scale
+	$Thruster.emitting = direction != Vector2.ZERO
+	if direction != Vector2.ZERO:
+		$Thruster.direction = -direction
 
 	move_and_slide()
 
@@ -65,8 +78,11 @@ func add_gem() -> void:
 	print("Gems: ", gems, ": Score: ", score)
 
 func try_upgrade() -> void:
-	if gems == upgrade_cost:
+	if gems >= upgrade_cost:
 		gem_bar.value = 0
 		print("upgrade")
-		upgrade_cost += 1
+		level += 1
+		upgrade_amount += 1
+		upgrade_cost += upgrade_amount
 		gems = 0
+		level_label.text = "Lv. " + str(level)

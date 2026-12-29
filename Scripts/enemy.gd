@@ -16,6 +16,9 @@ func _ready() -> void:
 	add_to_group("enemies")
 	motion_mode = MOTION_MODE_FLOATING
 	player = get_tree().get_first_node_in_group("player")
+	sprite.scale *= randf_range(0.75, 1)
+	var shade := randf_range(0.9, 1.0)
+	sprite.self_modulate = Color(shade, shade, 1.0)
 
 func _physics_process(delta: float) -> void:
 	var target_velocity := Vector2.ZERO
