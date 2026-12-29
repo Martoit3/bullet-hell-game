@@ -5,6 +5,7 @@ extends Area2D
 var direction := Vector2.RIGHT
 
 func _ready() -> void:
+	
 	body_entered.connect(_on_body_entered)
 	get_tree().create_timer(3.0, false).timeout.connect(queue_free)
 	
@@ -17,3 +18,7 @@ func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("enemies"):
 		body.die()
 		queue_free()
+		
+func _draw() -> void:
+	draw_circle(Vector2.ZERO, 3.0, Color.CYAN)
+	draw_circle(Vector2.ZERO, 1.5, Color.WHITE)  # bright center

@@ -32,8 +32,6 @@ func _physics_process(delta):
 	var direction = Input.get_vector("left", "right", "up", "down")
 	if direction != Vector2.ZERO:
 		velocity = velocity.move_toward(direction * max_speed, acceleration * delta)
-		if direction.x != 0:
-			sprite.flip_h = direction.x < 0
 	else:
 		velocity = velocity .move_toward(Vector2.ZERO, friction * delta)
 

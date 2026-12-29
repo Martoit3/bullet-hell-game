@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://dnmu38ojwxay6"]
 
 [ext_resource type="Script" uid="uid://bbqw1nd23tcyv" path="res://Scripts/bullet.gd" id="1_oduel"]
-[ext_resource type="Texture2D" uid="uid://bal51e65vm0u8" path="res://icon.svg" id="2_ycag2"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_4g5cr"]
 radius = 2.0
@@ -10,10 +9,6 @@ radius = 2.0
 collision_layer = 2
 collision_mask = 2
 script = ExtResource("1_oduel")
-
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=933863920]
-scale = Vector2(0.03125, 0.03125)
-texture = ExtResource("2_ycag2")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=211575986]
 shape = SubResource("CircleShape2D_4g5cr")

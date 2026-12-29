@@ -2,12 +2,14 @@
 
 [ext_resource type="Script" uid="uid://cl048axqysdxk" path="res://Scripts/root.gd" id="1_4g5cr"]
 [ext_resource type="Script" uid="uid://dfietl3skpcun" path="res://Scripts/character.gd" id="1_8pvmw"]
-[ext_resource type="Texture2D" uid="uid://bal51e65vm0u8" path="res://icon.svg" id="2_vnucn"]
 [ext_resource type="PackedScene" uid="uid://dnmu38ojwxay6" path="res://Scenes/bullet.tscn" id="3_c3mwy"]
 [ext_resource type="PackedScene" uid="uid://c6p71hhmobyw3" path="res://Scenes/enemy.tscn" id="3_vnucn"]
+[ext_resource type="Texture2D" uid="uid://clcnsoud7duxm" path="res://Assets/Spaceship/spaceship.png" id="5_4g5cr"]
+[ext_resource type="Script" uid="uid://dsikxg21xyb6a" path="res://Scripts/star_field.gd" id="6_ckhy6"]
+[ext_resource type="Theme" uid="uid://byp227ibqhc0u" path="res://Assets/Theme/main.tres" id="6_dun2r"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_c3mwy"]
-size = Vector2(16, 16)
+[sub_resource type="CircleShape2D" id="CircleShape2D_afpow"]
+radius = 11.0
 
 [node name="root" type="Node2D" unique_id=413735322]
 script = ExtResource("1_4g5cr")
@@ -19,11 +21,11 @@ script = ExtResource("1_8pvmw")
 bullet_scene = ExtResource("3_c3mwy")
 
 [node name="Sprite2D" type="Sprite2D" parent="Character" unique_id=1345115923]
-scale = Vector2(0.1328125, 0.1328125)
-texture = ExtResource("2_vnucn")
+position = Vector2(-2.3841858e-07, -2.3841858e-07)
+texture = ExtResource("5_4g5cr")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Character" unique_id=464443486]
-shape = SubResource("RectangleShape2D_c3mwy")
+shape = SubResource("CircleShape2D_afpow")
 
 [node name="Camera2D" type="Camera2D" parent="Character" unique_id=221251489]
 process_callback = 0
@@ -44,8 +46,9 @@ autostart = true
 [node name="UpgradeBar" type="ProgressBar" parent="UI" unique_id=301463309]
 offset_left = 11.0
 offset_top = 159.0
-offset_right = 350.0
+offset_right = 308.0
 offset_bottom = 169.0
+theme = ExtResource("6_dun2r")
 show_percentage = false
 
 [node name="ScoreLabel" type="Label" parent="UI" unique_id=460774365]
@@ -53,6 +56,11 @@ offset_left = 8.0
 offset_top = 2.0
 offset_right = 78.0
 offset_bottom = 25.0
+theme = ExtResource("6_dun2r")
 text = "Score: 12"
+resize_font_to_fit = true
+
+[node name="StarField" type="Node2D" parent="." unique_id=1955538957]
+script = ExtResource("6_ckhy6")
 
 [connection signal="timeout" from="Timers/EnemySpawnTimer" to="." method="_on_enemy_spawn_timer_timeout"]

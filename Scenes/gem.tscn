@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dphpv7wjjerdq"]
 
 [ext_resource type="Script" uid="uid://ukifkc8xiv7l" path="res://Scripts/gem.gd" id="1_0xstn"]
-[ext_resource type="Texture2D" uid="uid://bal51e65vm0u8" path="res://icon.svg" id="2_i7jy3"]
+[ext_resource type="Texture2D" uid="uid://7kcdlu13suco" path="res://Assets/Gem/gem.png" id="2_0xstn"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_78y5l"]
 size = Vector2(8, 8)
@@ -12,8 +12,7 @@ script = ExtResource("1_0xstn")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=243327784]
 position = Vector2(0, 2.9802322e-08)
-scale = Vector2(0.058593776, 0.058593776)
-texture = ExtResource("2_i7jy3")
+texture = ExtResource("2_0xstn")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1899405402]
 shape = SubResource("RectangleShape2D_78y5l")
