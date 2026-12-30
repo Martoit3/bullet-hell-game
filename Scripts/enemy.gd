@@ -7,6 +7,7 @@ extends CharacterBody2D
 @export var separation_force: float = 1000.0
 @export var separation_radius: float = 40.0
 @export var gem_scene: PackedScene
+@export var health: int = 1
 
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var separation_area: Area2D = $SeperationArea
@@ -59,3 +60,10 @@ func die() -> void:
 	gem.position = $".".position
 	get_parent().call_deferred("add_child", gem)
 	queue_free()
+
+func take_damage(amount: int) -> void:
+	health -= amount
+	modulate = Color(3, 3, 3)
+	create_tween().tween_property(self, "modulate", Color.WHITE, 0.15)
+	if health <= 0: 
+		die()

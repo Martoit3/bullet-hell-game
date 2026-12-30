@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://cbfvxtib6kb4a"]
+
+[ext_resource type="Script" uid="uid://qav3sojwis0e" path="res://Scripts/upgrades.gd" id="1_lisd6"]
+[ext_resource type="Texture2D" uid="uid://qe8lebq7qvrh" path="res://Assets/pixel-ui-kit/panels/panel_slate_64x40.png" id="1_mstou"]
+[ext_resource type="Theme" uid="uid://byp227ibqhc0u" path="res://Assets/Theme/main.tres" id="2_lisd6"]
+
+[node name="Upgrade" type="CanvasLayer" unique_id=656325156]
+process_mode = 3
+script = ExtResource("1_lisd6")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=1248547319]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -98.5
+offset_top = -51.0
+offset_right = 98.5
+offset_bottom = 51.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+texture = ExtResource("1_mstou")
+patch_margin_left = 2
+patch_margin_top = 2
+patch_margin_right = 2
+patch_margin_bottom = 2
+
+[node name="Buttons" type="VBoxContainer" parent="." unique_id=1047271576]
+offset_left = 68.0
+offset_top = 44.0
+offset_right = 253.0
+offset_bottom = 134.0
+theme_override_constants/separation = 9
+alignment = 1
+
+[node name="Label" type="Label" parent="Buttons" unique_id=32370055]
+layout_mode = 2
+theme = ExtResource("2_lisd6")
+theme_override_constants/outline_size = 3
+text = "Choose One:"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Option1" type="Button" parent="Buttons" unique_id=1320168975]
+layout_mode = 2
+theme = ExtResource("2_lisd6")
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 15
+text = "Option 1"
+
+[node name="Option2" type="Button" parent="Buttons" unique_id=1374352337]
+layout_mode = 2
+theme = ExtResource("2_lisd6")
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 15
+text = "Option 2"
+
+[node name="Option3" type="Button" parent="Buttons" unique_id=113345059]
+layout_mode = 2
+theme = ExtResource("2_lisd6")
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 15
+text = "Option 3"

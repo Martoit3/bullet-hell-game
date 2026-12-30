@@ -1,28 +1,37 @@
 extends Node2D
 
 @export var enemy_scene: PackedScene
+@export var strong_enemy_scene: PackedScene
 @export var spawn_distance: float = 250
+@export var unlock_level: int = 5
+@export var start_chance: float = 0.05
+@export var chance_per_second: float = 0.005
+@export var max_chance: float = 0.6
 
 @onready var enemy_spawn_timer: Timer = $Timers/EnemySpawnTimer
 
+var player: Node2D
+var time_unlocked := 0.0
 
-
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	pass
+	if player == null:
+		player = get_tree().get_first_node_in_group("player")
+		return
+	if player.level >= unlock_level:
+		time_unlocked += delta
 
-
+func pick_enemy() -> PackedScene:
+	if player.level < unlock_level or strong_enemy_scene == null:
+		return enemy_scene
+	var chance := minf(start_chance + time_unlocked * chance_per_second, max_chance)
+	if randf() < chance:
+		return strong_enemy_scene
+	return enemy_scene
 
 func _on_enemy_spawn_timer_timeout() -> void:
-	var player := get_tree().get_first_node_in_group("player") as Node2D
 	if player == null or enemy_scene == null:
 		return
-	var enemy = enemy_scene.instantiate()
+	var enemy = pick_enemy().instantiate()
 	var offset := Vector2.from_angle(randf() * TAU) * spawn_distance
 	add_child(enemy)
 	enemy.global_position = player.global_position + offset

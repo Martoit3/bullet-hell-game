@@ -2,7 +2,40 @@
 
 [ext_resource type="FontFile" uid="uid://d0jn5vkm4tksk" path="res://Assets/fonts/m5x7.ttf" id="1_bgbrj"]
 [ext_resource type="Texture2D" uid="uid://ngako21c70lo" path="res://Assets/pixel-ui-kit/bars/bar_frame.png" id="1_h252r"]
+[ext_resource type="Texture2D" uid="uid://dtn776bws52kk" path="res://Assets/pixel-ui-kit/buttons/btn_blue_disabled.png" id="2_17a5b"]
 [ext_resource type="Texture2D" uid="uid://gwehkkjv6fqu" path="res://Assets/pixel-ui-kit/bars/bar_fill_mana.png" id="2_bgbrj"]
+[ext_resource type="Texture2D" uid="uid://dux1j1apw7ayg" path="res://Assets/pixel-ui-kit/buttons/btn_blue_hover.png" id="3_pur85"]
+[ext_resource type="Texture2D" uid="uid://dfluvm4f86kms" path="res://Assets/pixel-ui-kit/buttons/btn_blue_normal.png" id="4_vje8o"]
+[ext_resource type="Texture2D" uid="uid://54fybxhn60tk" path="res://Assets/pixel-ui-kit/buttons/btn_blue_pressed.png" id="5_bx4kv"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hhdkf"]
+texture = ExtResource("2_17a5b")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_belqv"]
+texture = ExtResource("3_pur85")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vrr01"]
+content_margin_bottom = 2.0
+texture = ExtResource("4_vje8o")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7hr8s"]
+texture = ExtResource("5_bx4kv")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 2.0
 
 [sub_resource type="Image" id="Image_vg7xs"]
 data = {
@@ -735,6 +768,11 @@ texture_margin_right = 2.0
 texture_margin_bottom = 2.0
 
 [resource]
+Button/fonts/font = ExtResource("1_bgbrj")
+Button/styles/disabled = SubResource("StyleBoxTexture_hhdkf")
+Button/styles/hover = SubResource("StyleBoxTexture_belqv")
+Button/styles/normal = SubResource("StyleBoxTexture_vrr01")
+Button/styles/pressed = SubResource("StyleBoxTexture_7hr8s")
 Label/fonts/font = ExtResource("1_bgbrj")
 ProgressBar/colors/font_color = Color(0.95, 0.95, 0.95, 1)
 ProgressBar/colors/font_outline_color = Color(0, 0, 0, 1)

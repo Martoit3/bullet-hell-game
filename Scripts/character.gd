@@ -5,6 +5,7 @@ extends CharacterBody2D
 @onready var score_label: Label = $"../UI/ScoreLabel"
 @onready var level_label: Label = $"../UI/Level"
 @onready var base_scale: Vector2 = $Sprite2D.scale
+@onready var upgrades = $"../Upgrade"
 
 @export var max_speed: float = 75
 @export var acceleration: float = 1200
@@ -28,6 +29,7 @@ func _ready() -> void:
 	$ShootTimer.timeout.connect(shoot)
 	$ShootTimer.start()
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
+	upgrades.upgrade_chosen.connect(apply_upgrade)
 	
 func _process(delta: float) -> void:
 	if gem_bar.max_value != upgrade_cost:
@@ -79,10 +81,23 @@ func add_gem() -> void:
 
 func try_upgrade() -> void:
 	if gems >= upgrade_cost:
+		upgrades.open()
 		gem_bar.value = 0
-		print("upgrade")
 		level += 1
 		upgrade_amount += 1
 		upgrade_cost += upgrade_amount
 		gems = 0
 		level_label.text = "Lv. " + str(level)
+		
+func apply_upgrade(index: int) -> void:
+	match index:
+		0:
+			$ShootTimer.wait_time*= .85
+			print("shoottimer")
+		1:
+			max_speed *= 1.1
+			print("maxspeed")
+			
+		2:
+			shoot_range *= 1.2
+			print("shootrange")
