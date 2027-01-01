@@ -41,7 +41,7 @@ func _on_enemy_spawn_timer_timeout() -> void:
 	var enemy = pick_enemy().instantiate()
 	enemy.health += int(run_time/60.0)
 	var offset := Vector2.from_angle(randf() * TAU) * spawn_distance
-	add_child(enemy)
 	enemy.global_position = player.global_position + offset
+	add_child(enemy)
 	enemy.reset_physics_interpolation()
 	enemy_spawn_timer.wait_time = maxf(base_wait_time - 0.0005 * player.score, min_wait_time)

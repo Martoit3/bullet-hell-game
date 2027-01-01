@@ -8,6 +8,8 @@ extends CharacterBody2D
 @export var separation_radius: float = 40.0
 @export var gem_scene: PackedScene
 @export var health: int = 1
+@export var damage: int = 1
+@export var explosion_scene: PackedScene
 
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var separation_area: Area2D = $SeperationArea
@@ -59,6 +61,11 @@ func die() -> void:
 	var gem = gem_scene.instantiate()
 	gem.position = $".".position
 	get_parent().call_deferred("add_child", gem)
+	var boom = explosion_scene.instantiate()
+	boom.position = position
+	boom.scale = Vector2(0.5, 0.5)
+	boom.amount = 20
+	get_parent().call_deferred("add_child", boom)
 	queue_free()
 
 func take_damage(amount: int) -> void:

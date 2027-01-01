@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://cw8l2ofbnxp5t"]
+
+[ext_resource type="Script" uid="uid://bxh2uwsb0e6e2" path="res://Scripts/explosion.gd" id="1_aayv4"]
+
+[sub_resource type="Gradient" id="Gradient_awhpp"]
+offsets = PackedFloat32Array(0, 0.54761904, 1)
+colors = PackedColorArray(0.7292531, 0.72925335, 0, 1, 0.6423751, 0.37991685, 6.738305e-07, 1, 0.6421665, 0.37957397, 0, 0)
+
+[node name="Explosion" type="CPUParticles2D" unique_id=1359086842]
+emitting = false
+amount = 100
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 40.0
+initial_velocity_max = 90.0
+scale_amount_max = 3.0
+color_ramp = SubResource("Gradient_awhpp")
+script = ExtResource("1_aayv4")

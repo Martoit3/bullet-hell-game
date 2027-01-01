@@ -9,7 +9,9 @@
 [ext_resource type="Shader" uid="uid://i68gduy6pwfs" path="res://Scripts/3dtilt.gdshader" id="5_r3lo5"]
 [ext_resource type="Script" uid="uid://dsikxg21xyb6a" path="res://Scripts/star_field.gd" id="6_ckhy6"]
 [ext_resource type="Theme" uid="uid://byp227ibqhc0u" path="res://Assets/Theme/main.tres" id="6_dun2r"]
+[ext_resource type="PackedScene" uid="uid://cw8l2ofbnxp5t" path="res://Scenes/explosion.tscn" id="6_lwnbm"]
 [ext_resource type="Script" uid="uid://dqpv71bbb4fub" path="res://Scripts/time.gd" id="8_qtxxq"]
+[ext_resource type="Texture2D" uid="uid://bbqntocvbb33j" path="res://Assets/pixel-ui-kit/bars/bar_fill_health.png" id="9_fu36u"]
 [ext_resource type="PackedScene" uid="uid://cbfvxtib6kb4a" path="res://Scenes/upgrades.tscn" id="10_8fnbn"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_dun2r"]
@@ -21,6 +23,16 @@ shader_parameter/camera_distance = 1.5
 [sub_resource type="CircleShape2D" id="CircleShape2D_afpow"]
 radius = 11.0
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_5ik6u"]
+radius = 9.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1kptq"]
+texture = ExtResource("9_fu36u")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 2.0
+
 [node name="root" type="Node2D" unique_id=413735322]
 script = ExtResource("1_4g5cr")
 enemy_scene = ExtResource("3_vnucn")
@@ -30,6 +42,7 @@ strong_enemy_scene = ExtResource("3_a6f85")
 collision_mask = 9
 script = ExtResource("1_8pvmw")
 bullet_scene = ExtResource("3_c3mwy")
+explosion_scene = ExtResource("6_lwnbm")
 shoot_range = 100.0
 
 [node name="Thruster" type="CPUParticles2D" parent="Character" unique_id=616032919]
@@ -57,6 +70,13 @@ position_smoothing_enabled = true
 
 [node name="ShootTimer" type="Timer" parent="Character" unique_id=2004950522]
 
+[node name="Hurtbox" type="Area2D" parent="Character" unique_id=1597313784]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Character/Hurtbox" unique_id=1322109073]
+shape = SubResource("CircleShape2D_5ik6u")
+
 [node name="Enemies" type="Node2D" parent="." unique_id=978301393]
 
 [node name="Timers" type="Node" parent="." unique_id=449745953]
@@ -73,6 +93,15 @@ offset_top = 159.0
 offset_right = 308.0
 offset_bottom = 169.0
 theme = ExtResource("6_dun2r")
+show_percentage = false
+
+[node name="HealthBar" type="ProgressBar" parent="UI" unique_id=856741210]
+offset_left = 5.0
+offset_top = 10.0
+offset_right = 134.0
+offset_bottom = 21.0
+theme = ExtResource("6_dun2r")
+theme_override_styles/fill = SubResource("StyleBoxTexture_1kptq")
 show_percentage = false
 
 [node name="ScoreLabel" type="Label" parent="UI" unique_id=460774365]

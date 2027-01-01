@@ -8,6 +8,7 @@ var upgrade_list := [
 	{"id": "speed", "name": "Move Speed +10%", "limit": 5},
 	{"id": "range", "name": "Range +20%", "limit": 4},
 	{"id": "magnet", "name": "Gem Magnet +40%", "limit": 4},
+	{"id": "regen", "name": "Regen Health", "limit": 1}
 ]
 
 var levels := {}    # how many times each was picked
@@ -51,3 +52,4 @@ func apply(id: String) -> void:
 		"speed": player.max_speed *= 1.1
 		"range": player.shoot_range *= 1.2
 		"magnet": player.pickup_range *= 1.4
+		"regen": player.regen = true
