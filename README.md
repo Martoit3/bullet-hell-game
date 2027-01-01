@@ -4,9 +4,7 @@ A top-down survival game made in Godot 4. Enemies swarm toward you; your charact
 
 ## Gameplay
 
-https://github.com/user-attachments/assets/db3c4730-0aaf-4632-83f0-c87bf2732377
-
-
+https://github.com/user-attachments/assets/0c47b6f4-3d4a-4ec1-adda-3bf0e1a01ba6
 
 
 # Development
@@ -23,8 +21,6 @@ To publish it, use Project > Export > Web and save the main file as index.html.
 
 ### Current limitations
 
-Art is placeholder
-
 You can't take damage yet
 
 There are no upgrades yet
@@ -37,8 +33,6 @@ Level up with gems and pick upgrades
 Player health and contact damage
 
 More enemy types and bosses
-
-Original art
 
 ### Credits
 Made with Godot Engine
