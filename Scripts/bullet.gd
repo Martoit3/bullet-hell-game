@@ -3,6 +3,8 @@ extends Area2D
 @export var speed: float = 200
 
 var direction := Vector2.RIGHT
+var damage := 1
+var pierce = 0
 
 func _ready() -> void:
 	
@@ -16,8 +18,11 @@ func _on_body_entered(body: Node2D) -> void:
 	if is_queued_for_deletion(): 
 		return
 	if body.is_in_group("enemies"):
-		body.take_damage(1)
-		queue_free()
+		body.take_damage(damage)
+		if pierce > 0:
+			pierce -= 1
+		else:
+			queue_free()
 		
 func _draw() -> void:
 	draw_circle(Vector2.ZERO, 3.0, Color.CYAN)

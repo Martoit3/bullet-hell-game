@@ -11,7 +11,7 @@ extends CharacterBody2D
 @export var acceleration: float = 1200
 @export var friction: float = 1500
 @export var bullet_scene: PackedScene
-@export var shoot_range: float = 150
+@export var shoot_range: float = 50
 
 
 var last_facing: Vector2 = Vector2.RIGHT
@@ -21,6 +21,10 @@ var upgrade_cost: float = 10
 var upgrade_amount: int = 0
 var pitch := 0.0
 var level := 1
+var damage := 1
+var bullet_count := 1
+var pierce := 0
+var pickup_range := 35.0
 
 
 
@@ -29,7 +33,6 @@ func _ready() -> void:
 	$ShootTimer.timeout.connect(shoot)
 	$ShootTimer.start()
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
-	upgrades.upgrade_chosen.connect(apply_upgrade)
 	
 func _process(delta: float) -> void:
 	if gem_bar.max_value != upgrade_cost:
@@ -66,11 +69,17 @@ func shoot() -> void:
 	var target := find_nearest_enemy()
 	if target == null or bullet_scene == null:
 		return
-	var bullet = bullet_scene.instantiate()
-	bullet.direction = global_position.direction_to(target.global_position)
-	bullet.global_position = global_position
-	get_parent().add_child(bullet)
-	bullet.reset_physics_interpolation()
+	var aim := global_position.direction_to(target.global_position)
+	for i in bullet_count:
+		var angle := deg_to_rad(12) * (i - (bullet_count - 1) / 2.0)
+		var bullet = bullet_scene.instantiate()
+		bullet.direction = aim.rotated(angle)
+		bullet.damage = damage
+		bullet.pierce = pierce
+		bullet.global_position = global_position
+		get_parent().add_child(bullet)
+		bullet.reset_physics_interpolation()
+
 
 func add_gem() -> void:
 	gem_bar.value += 1
@@ -89,15 +98,3 @@ func try_upgrade() -> void:
 		gems = 0
 		level_label.text = "Lv. " + str(level)
 		
-func apply_upgrade(index: int) -> void:
-	match index:
-		0:
-			$ShootTimer.wait_time*= .85
-			print("shoottimer")
-		1:
-			max_speed *= 1.1
-			print("maxspeed")
-			
-		2:
-			shoot_range *= 1.2
-			print("shootrange")

@@ -30,6 +30,7 @@ strong_enemy_scene = ExtResource("3_a6f85")
 collision_mask = 9
 script = ExtResource("1_8pvmw")
 bullet_scene = ExtResource("3_c3mwy")
+shoot_range = 100.0
 
 [node name="Thruster" type="CPUParticles2D" parent="Character" unique_id=616032919]
 amount = 20
