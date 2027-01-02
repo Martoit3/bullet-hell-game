@@ -19,12 +19,6 @@ To publish it, use Project > Export > Web and save the main file as index.html.
 
 #### Move with WASD or arrow keys. The goal is to defeat enough enemies
 
-### Current limitations
-
-You can't take damage yet
-
-There are no upgrades yet
-
 
 ### Roadmap
 
@@ -36,7 +30,5 @@ More enemy types and bosses
 
 ### Credits
 Made with Godot Engine
-
-Placeholder art: Godot logo by Andrea Calabró, CC BY 4.0
 
 ### AI disclosure: I used Claude for debugging the enemy collisions and the auto-shoot targeting
