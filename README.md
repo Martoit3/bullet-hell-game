@@ -22,11 +22,11 @@ To publish it, use Project > Export > Web and save the main file as index.html.
 
 ### Roadmap
 
-Level up with gems and pick upgrades
-
-Player health and contact damage
-
 More enemy types and bosses
+
+Main Menu
+
+Story Mode?
 
 ### Credits
 Made with Godot Engine
